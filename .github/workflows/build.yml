@@ -1,41 +1,27 @@
-{
-  "name": "bumps-client",
-  "version": "1.0.0",
-  "description": "BUMPS CLIENT - Liquid Glass Yellow/Black Premium Launcher",
-  "main": "main.js",
-  "author": "Bumps Team",
-  "scripts": {
-    "start": "electron .",
-    "build:win": "electron-builder --win --x64 --publish=never"
-  },
-  "dependencies": {
-    "minecraft-launcher-core": "^3.16.2",
-    "node-fetch": "^2.6.9"
-  },
-  "devDependencies": {
-    "electron": "^30.0.0",
-    "electron-builder": "^24.13.3"
-  },
-  "build": {
-    "appId": "com.bumps.client",
-    "productName": "Bumps Client",
-    "publish": null,
-    "files": [
-      "main.js",
-      "authlib-injector-*.jar",
-      "src/**/*"
-    ],
-    "win": {
-      "target": "nsis",
-      "icon": "src/icon.png"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true
-    },
-    "directories": {
-      "output": "dist"
-    }
-  }
-}
+name: Build Bumps Client EXE
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Download authlib-injector for Ely.by
+        run: Invoke-WebRequest -Uri "https://github.com/yushijinhun/authlib-injector/releases/download/v1.2.5/authlib-injector-1.2.5.jar" -OutFile "authlib-injector-1.2.5.jar"
+        shell: powershell
+      - name: Install deps
+        run: npm install
+      - name: Build EXE (no publish)
+        run: npm run build:win -- --publish=never
+        env:
+          GH_TOKEN: ""
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bumps-Client-Windows
+          path: dist/*.exe
