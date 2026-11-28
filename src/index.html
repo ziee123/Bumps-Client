@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>BUMPS CLIENT</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+
+<div class="titlebar">BUMPS CLIENT <span>JAVA EDITION • LIQUID GLASS YELLOW/BLACK</span>
+<div class="dots"><div></div><div></div><div></div></div></div>
+
+<div class="app">
+  <nav class="sidebar">
+    <div class="logo"><b>BUMPS</b><br>CLIENT</div>
+    <button class="nav active" data-tab="start">◉ Start</button>
+    <button class="nav" data-tab="console">≡ Console</button>
+    <button class="nav" data-tab="mods">◍ Mods</button>
+    <button class="nav" data-tab="cosmetics">✦ Cosmetics</button>
+
+    <div class="accounts">
+      <p>ACCOUNTS</p>
+      <button id="ms-login" class="acc ms">Microsoft Login</button>
+      <div class="ely">
+        <input id="ely-user" placeholder="Ely.by login / email">
+        <input id="ely-pass" type="password" placeholder="Password">
+        <button id="ely-login">Login Ely.by</button>
+      </div>
+      <div id="account-info">Belum login - bisa Microsoft atau Ely.by</div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- TAB START -->
+    <section id="tab-start" class="tab active">
+      <h1>Instances</h1>
+      <div class="instances">
+        <div class="instance-card add" id="new-instance">+ New Instance</div>
+        <div class="instance-card" data-version="1.20.1">
+          <h3>Bumps 1.20.1</h3><p>Fabric • 15 mods • Yellow/Black</p>
+          <button class="play">PLAY</button>
+        </div>
+        <div class="instance-card" data-version="1.21.1">
+          <h3>Bumps 1.21.1</h3><p>Vanilla • Ely.by ready</p>
+          <button class="play">PLAY</button>
+        </div>
+      </div>
+      <div class="hint">
+        Ely.by: launcher otomatis pakai <code>-javaagent:authlib-injector-1.2.5.jar=ely.by</code> 
+        jika akun Ely.by dipakai. Microsoft: auth resmi Mojang.
+      </div>
+    </section>
+
+    <!-- TAB CONSOLE -->
+    <section id="tab-console" class="tab">
+      <h1>Console</h1>
+      <pre id="console-log">[Bumps] Launcher started...
+[Bumps] Java 21 detected
+[Bumps] Support: Microsoft + Ely.by
+[Bumps] Ready - pilih instance dan PLAY
+Waiting for launch...</pre>
+    </section>
+
+    <!-- TAB MODS -->
+    <section id="tab-mods" class="tab">
+      <h1>Mods • Modrinth</h1>
+      <div class="mod-toolbar">
+        <select id="target-instance">
+          <option>Bumps 1.20.1</option>
+          <option>Bumps 1.21.1</option>
+        </select>
+        <input id="mod-search" placeholder="Cari mod... sodium, iris, fabric api">
+        <button id="mod-search-btn">Search</button>
+      </div>
+      <div id="mod-list">Ketik mod dan search. Install otomatis masuk ke instance yang dipilih.</div>
+    </section>
+
+    <!-- TAB COSMETICS -->
+    <section id="tab-cosmetics" class="tab">
+      <h1>Cosmetics</h1>
+      <div class="cosmetics-grid">
+        <div class="cos-card">
+          <div class="preview yellow"></div>
+          <p>Bumps Cape - Yellow Liquid</p><button>Equip</button>
+        </div>
+        <div class="cos-card">
+          <div class="preview black"></div>
+          <p>Bumps Wings - Black Glass</p><button>Equip</button>
+        </div>
+        <div class="cos-card locked">
+          <div class="preview">?</div>
+          <p>Ely.by Cloak (sync dari akun Ely.by)</p>
+          <small>Otomatis kebaca kalo login Ely.by</small>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>
